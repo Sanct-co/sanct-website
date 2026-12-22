@@ -8,6 +8,10 @@ import { brands } from "@/lib/brands";
 import { EASE_OUT, gsap, useGSAP } from "@/lib/gsap";
 import "./hallmark/hero.css";
 
+// Repeat the logos so one set is wider than the widest viewport.
+const CREDENTIAL_REPEATS = 3;
+const CREDENTIAL_ITEMS = Array.from({ length: CREDENTIAL_REPEATS }, () => brands).flat();
+
 export function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const { introComplete } = useIntro();
@@ -22,7 +26,7 @@ export function HeroSection() {
         const lines = select(".sanct-hero__title > span");
         const copy = select(".sanct-hero__aside p");
         const actions = select(".sanct-hero__actions");
-        const credentials = select(".sanct-hero__credential");
+        const credentials = select(".sanct-hero__credentials");
         const pixels = select(".sanct-hero__edge span");
 
         gsap.timeline({
@@ -36,7 +40,7 @@ export function HeroSection() {
           .from(lines, { y: 32, opacity: 0, duration: 0.7, stagger: 0.12 }, 0)
           .from(copy, { y: 16, opacity: 0, duration: 0.55 }, 0.25)
           .from(actions, { y: 12, opacity: 0, duration: 0.5 }, 0.4)
-          .from(credentials, { y: 12, opacity: 0, duration: 0.5, stagger: 0.06 }, 0.6)
+          .from(credentials, { y: 12, opacity: 0, duration: 0.5 }, 0.6)
           .from(pixels, {
             scaleY: 0,
             transformOrigin: "bottom center",
@@ -60,7 +64,7 @@ export function HeroSection() {
             <span className="sanct-hero__pixel">complexity.</span>
           </h1>
           <div className="sanct-hero__aside">
-            <p>We don't let AI just create. We engineer great.</p>
+            <p>We don&apos;t let AI just create. We engineer great.</p>
             <div className="sanct-hero__actions">
               <ButtonLink href="/work" variant="primary" className="sanct-hero__primary">
                 What we built
@@ -78,12 +82,34 @@ export function HeroSection() {
           </div>
         </div>
         <div className="sanct-hero__credentials" aria-label="Accreditations and partnerships">
-          {brands.map((brand) => (
-            <div key={brand.name} className="sanct-hero__credential">
-              <Image src={brand.logo} alt="" width={48} height={48} className="sanct-hero__logo" />
-              <span>{brand.name}</span>
+          <div className="sanct-hero__marquee-viewport">
+            <div className="sanct-hero__marquee">
+              {/* Two identical sets: the track scrolls -50% and loops seamlessly. */}
+              {[0, 1].map((set) => (
+                <ul
+                  key={set}
+                  className="sanct-hero__marquee-set"
+                  aria-hidden={set === 1 || undefined}
+                  data-duplicate={set === 1 || undefined}
+                >
+                  {CREDENTIAL_ITEMS.map((brand, index) => {
+                    const isRepeat = index >= brands.length;
+                    return (
+                      <li
+                        key={`${brand.name}-${index}`}
+                        className="sanct-hero__credential"
+                        aria-hidden={(set === 0 && isRepeat) || undefined}
+                        data-duplicate={isRepeat || undefined}
+                      >
+                        <Image src={brand.logo} alt="" width={48} height={48} className="sanct-hero__logo" />
+                        <span>{brand.name}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              ))}
             </div>
-          ))}
+          </div>
         </div>
       </div>
       <div className="sanct-hero__edge" aria-hidden="true">

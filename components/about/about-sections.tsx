@@ -175,7 +175,7 @@ export function TeamSection() {
           A team of A+ players, obsessed with craft and committed to excellence.
         </p>
       </Reveal>
-      <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
+      <div className="mt-14 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-3">
         {team.map((member, i) => (
           <Reveal key={member.name} delay={i * 0.1}>
             <div className="group">
@@ -185,7 +185,7 @@ export function TeamSection() {
                   alt={member.name}
                   fill
                   className="scale-90 object-cover transition-transform duration-500 group-hover:scale-95"
-                  sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 50vw"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
                 />
               </div>
               <h3 className="mt-5 font-display text-xl font-bold">
