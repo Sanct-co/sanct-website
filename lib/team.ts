@@ -16,11 +16,6 @@ export const team: TeamMember[] = [
     image: "/profiles/kc_profile.webp",
   },
   {
-    name: "Tristan James Tolentino",
-    title: "DevOps & Security Analyst",
-    image: "/profiles/tristan_profile.webp",
-  },
-  {
     name: "Jether Omictin",
     title: "Senior Software Engineer",
     image: "/profiles/jeth_profile.webp",
