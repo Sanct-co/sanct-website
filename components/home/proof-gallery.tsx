@@ -6,7 +6,7 @@ import { Section } from "@/components/ui/section";
 import { Carousel, Slider, SliderContainer, ThumbsSlider } from "@/components/ui/thumbnail-slider-utils/carousel";
 import "./hallmark/proof.css";
 
-const PROOF_IMAGES = ["six.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "1.jpg"];
+const PROOF_IMAGES = ["six.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "7.jpg", "8.jpg"];
 const OPTIONS: EmblaOptionsType = { loop: true };
 
 export function ProofGallery() {

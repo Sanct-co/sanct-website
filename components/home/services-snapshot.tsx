@@ -13,7 +13,7 @@ export function ServicesSnapshot() {
                 What We Do
               </p>
               <TextSplit
-                text="Three ways we help teams move faster."
+                text="AI agents, automations, and apps built to last."
                 as="h2"
                 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] md:text-5xl"
                 stagger={0.05}
@@ -21,8 +21,8 @@ export function ServicesSnapshot() {
               />
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-text-secondary lg:pb-1 lg:text-right">
-              We scope projects around real problems and ship software that
-              earns its place.
+              Anyone can generate a demo with AI. We engineer the version that
+              runs your business.
             </p>
           </div>
         }

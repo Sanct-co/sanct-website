@@ -89,6 +89,17 @@ export function CaseStudyContent({
                   </li>
                 ))}
               </ul>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-6 inline-flex items-center gap-1.5 text-base font-bold text-sanct-indigo underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-none"
+                >
+                  Visit live site
+                  <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </Reveal>
         </div>

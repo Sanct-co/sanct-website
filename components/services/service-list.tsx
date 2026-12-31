@@ -67,11 +67,13 @@ export function ServicesIntro() {
           Services
         </p>
         <h2 className="mt-3 max-w-3xl font-display text-4xl font-extrabold md:text-5xl">
-          We build what your business actually needs.
+          AI that does real work. Apps that hold up.
         </h2>
         <p className="mt-5 max-w-3xl text-lg text-text-secondary md:text-xl">
-          No bloated proposals. No features you&apos;ll never use. We scope
-          projects around real problems and ship software that earns its place.
+          We build AI agents and automations that take repeat work off your
+          team, turn vibe-coded prototypes into production apps that are
+          secure and tested, and build custom web, mobile, and desktop
+          software from the ground up.
         </p>
       </Reveal>
     </Section>

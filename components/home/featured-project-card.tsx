@@ -151,6 +151,7 @@ export function FeaturedProjectCard({
           </div>
         </dl>
 
+        {project.impactMetrics.length > 0 && (
         <dl className="grid grid-cols-3 gap-2 sm:gap-6 lg:gap-8">
           {project.impactMetrics.map((metric) => (
             <div
@@ -171,6 +172,7 @@ export function FeaturedProjectCard({
             </div>
           ))}
         </dl>
+        )}
       </div>
     </div>
   );

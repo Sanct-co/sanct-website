@@ -30,25 +30,25 @@ export const industries: Industry[] = [
     ],
   },
   {
-    id: "retail",
-    name: "Retail",
+    id: "agriculture",
+    name: "Agriculture",
     description:
-      "Store dashboards shaped around the floor, for teams who know the work from a shift.",
+      "A web-based geographic information system, showcasing coconut-related resources.",
     region: "PH",
     offerings: [
       {
-        name: "Stores",
+        name: "GIS",
         description:
-          "Store dashboards shaped around the floor, for teams who know the work from a shift.",
+          "A web-based geographic information system that puts coconut-related resources on a map anyone can explore.",
         idealFor:
-          "Store teams that need a dashboard built around the shift, not a back-office checklist.",
+          "Agencies and groups that need location data people can browse without GIS software.",
       },
       {
-        name: "POS",
+        name: "Mapping",
         description:
-          "Point of sale built around the counter, so a sale, a return, and the stock behind it stay in one place.",
+          "Interactive maps that layer farms, resources, and regions so patterns show up at a glance.",
         idealFor:
-          "Stores whose register still doesn't talk to inventory, staff, or the rest of the shop.",
+          "Teams still sharing location data as spreadsheets or static PDFs.",
       },
     ],
   },
@@ -56,9 +56,16 @@ export const industries: Industry[] = [
     id: "operations",
     name: "Operations",
     description:
-      "Custom ERP for operators in Mindanao whose spreadsheets no longer fit the business.",
+      "An internal HRIS for government agencies and private companies, from attendance and payroll to employee records.",
     region: "PH",
     offerings: [
+      {
+        name: "HR System",
+        description:
+          "An HR system built around how your team actually hires, schedules, and keeps records, not a generic employee portal.",
+        idealFor:
+          "Operators still running payroll, attendance, and personnel files out of spreadsheets.",
+      },
       {
         name: "ERP",
         description:
@@ -72,13 +79,6 @@ export const industries: Industry[] = [
           "Software for moving goods from one place to the next, scoped to the handoffs your team already makes.",
         idealFor:
           "Operators tracking shipments, routes, or warehouse moves by hand.",
-      },
-      {
-        name: "HR System",
-        description:
-          "An HR system built around how your team actually hires, schedules, and keeps records, not a generic employee portal.",
-        idealFor:
-          "Operators still running payroll, attendance, and personnel files out of spreadsheets.",
       },
     ],
   },
@@ -102,6 +102,13 @@ export const industries: Industry[] = [
           "Product software customers log into, from the first account through the workflow they repeat every day.",
         idealFor:
           "Teams shipping a product people subscribe to, not a one-off internal tool.",
+      },
+      {
+        name: "Startup",
+        description:
+          "A first version built fast and scoped tight, so founders can put a working product in front of real users.",
+        idealFor:
+          "Founders going from idea to MVP who need a team that can design, build, and ship.",
       },
     ],
   },
