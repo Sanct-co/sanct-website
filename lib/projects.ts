@@ -1,5 +1,6 @@
 export type ProjectCategory =
   | "Web App"
+  | "Website"
   | "Mobile"
   | "Branding"
   | "Internal Tools";
@@ -16,6 +17,7 @@ export type Project = {
   impactMetrics: { value: string; label: string; description: string }[];
   coverImage?: string;
   coverGradient: string;
+  liveUrl?: string;
   challenge: string;
   approach: string;
   outcome: string;
@@ -58,6 +60,28 @@ export const projects: Project[] = [
     outcome:
       "Teams can encode learner scores with clear section context and review division-wide performance from one place instead of reconciling multiple files.",
     projectTypes: ["Performance Dashboard", "Internal Tool", "Data Management"],
+  },
+  {
+    slug: "kleros-philippines",
+    title: "Kleros Philippines Organization",
+    tagline: "Website for a Philippine NGO",
+    client: "Kleros Philippines Organization",
+    industry: "NGO · Holistic Development",
+    category: "Website",
+    description:
+      "Kleros Philippines is a non-governmental organization offering trainings, coaching, psychosocial support, retreats, and mentoring for churches, schools, families, and communities.",
+    featured: true,
+    impactMetrics: [],
+    coverImage: "/projects/kleros.jpg",
+    coverGradient: "from-[#1f4e79] to-[#e8702a]",
+    liveUrl: "https://www.klerosph.org/",
+    challenge:
+      "The Listening Hub had grown into Kleros Philippines, an NGO with a broader focus on holistic development, well-being, and resilience. The organization needed a home online that carried the new name, explained a wide range of programs in plain terms, and gave churches, schools, and families an easy way to ask for help.",
+    approach:
+      "We grouped the programs under the four pillars the organization works by: Educate, Empower, Equip, and Restore. We laid out a simple three-step process that starts with being heard, then added the story of the move from The Listening Hub, founder profiles, and a gallery of past sessions so visitors can see the people behind the work.",
+    outcome:
+      "Visitors can find the program that fits, see the work in action, and reach out through a short inquiry form, Facebook, Messenger, email, or phone. The form reminds people not to share health or other private details, keeping first contact simple and safe.",
+    projectTypes: ["NGO Website", "Content Structure", "Inquiry Form"],
   },
 ];
 

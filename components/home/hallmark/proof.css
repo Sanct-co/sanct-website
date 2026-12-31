@@ -44,14 +44,15 @@
 .sanct-testimonials button:focus-visible { outline: 2px solid var(--proof-ink); outline-offset: 4px; }
 .sanct-testimonials button:active { transform: translateY(1px); }
 .sanct-testimonials button:disabled { opacity: .55; cursor: not-allowed; }
-.sanct-gallery__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 40px; align-items: start; }
+.sanct-gallery__layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 40px; align-items: start; }
 .sanct-gallery__layout > div:first-child { grid-column: 1; grid-row: 1 / 3; }
 .sanct-gallery__slide { position: relative; aspect-ratio: 4 / 3; overflow: clip; background: var(--near-black); }
 .sanct-gallery__image { object-fit: contain; }
 .sanct-gallery__heading { grid-column: 2; grid-row: 1; padding-top: 16px; }
-.sanct-gallery__thumbs { grid-column: 2; grid-row: 2; padding: 4px; margin: -4px; }
-.sanct-gallery__thumbs > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.sanct-gallery .sanct-gallery__thumb { width: 100%; aspect-ratio: 4 / 3; border-radius: 0; outline-offset: -4px; }
+/* Thumbs fill the space beside the photo and never grow past it: contain: size stops them from stretching the row. */
+.sanct-gallery__thumbs { grid-column: 2; grid-row: 2; align-self: stretch; contain: size; padding: 4px; margin: -4px; }
+.sanct-gallery__thumbs > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); height: 100%; gap: 12px; }
+.sanct-gallery .sanct-gallery__thumb { width: 100%; height: 100%; min-height: 0; border-radius: 0; outline-offset: -4px; }
 .sanct-gallery__thumb[aria-current="true"] { outline: 3px solid var(--sanct-indigo); outline-offset: -3px; }
 .sanct-gallery__thumb:focus-visible { outline: 3px solid var(--sanct-indigo); outline-offset: 1px; }
 .sanct-gallery__thumb:active { transform: translateY(1px); }
@@ -77,9 +78,9 @@
   .sanct-gallery__layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .sanct-gallery__heading { grid-column: 1; grid-row: 1; font-size: 40px; padding-top: 0; }
   .sanct-gallery__layout > div:first-child { grid-column: 1; grid-row: 2; }
-  .sanct-gallery__thumbs { grid-column: 1; grid-row: 3; }
-  .sanct-gallery__thumbs > div { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
-  .sanct-gallery .sanct-gallery__thumb { min-height: 44px; }
+  .sanct-gallery__thumbs { grid-column: 1; grid-row: 3; contain: none; }
+  .sanct-gallery__thumbs > div { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: auto; height: auto; gap: 8px; }
+  .sanct-gallery .sanct-gallery__thumb { height: auto; aspect-ratio: 4 / 3; min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .sanct-testimonials__quote { animation: none; }
