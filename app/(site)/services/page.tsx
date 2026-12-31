@@ -6,7 +6,7 @@ import { createMetadata } from "@/lib/metadata";
 export const metadata = createMetadata({
   title: "Services",
   description:
-    "Custom software development, product design, technical consulting, and internal tools built for simplicity.",
+    "AI agents, AI automations, vibe-coded prototypes turned into production apps, and custom web, mobile, and desktop software.",
   path: "/services",
 });
 
@@ -18,8 +18,8 @@ export default function ServicesPage() {
         <ServiceList />
       </Section>
       <CtaBanner
-        headline="Not sure which service fits?"
-        subtext="Tell us about your situation, and we'll point you in the right direction."
+        headline="Have a process to automate or a prototype to ship?"
+        subtext="Tell us what you're working with, and we'll tell you the fastest path to production."
       />
     </>
   );
